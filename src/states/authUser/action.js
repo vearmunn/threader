@@ -29,10 +29,16 @@ function asyncSetAuthUser({ email, password }) {
     dispatch(setLoadingActionCreator(true));
     try {
       const token = await api.login({ email, password });
+      console.log('LOGIN SUCCESS');
+
       api.saveAccessToken(token);
+
       const authUser = await api.getOwnProfile();
+      console.log('PROFILE SUCCESS');
+
       dispatch(setAuthUserActionCreator(authUser));
     } catch (error) {
+      console.error('AUTHENTICATION ERROR:', error);
       alert(error.message);
     } finally {
       dispatch(setLoadingActionCreator(false));
