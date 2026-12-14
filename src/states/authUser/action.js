@@ -28,7 +28,7 @@ function asyncSetAuthUser({ email, password }) {
   return async (dispatch) => {
     dispatch(setLoadingActionCreator(true));
     try {
-      const token = await api.login(({ email, password }));
+      const token = await api.login({ email, password });
       api.saveAccessToken(token);
       const authUser = await api.getOwnProfile();
       dispatch(setAuthUserActionCreator(authUser));
