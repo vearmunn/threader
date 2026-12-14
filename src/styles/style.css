@@ -46,7 +46,7 @@ body {
   transform: translateY(-2px);
 }
 
-  {{/* Loading */}}
+/* Loading */
   .loading-overlay {
   position: fixed;
   inset: 0;
@@ -72,7 +72,7 @@ body {
   }
 }
 
-{{/* Thread Item */}}
+/* Thread Item */
 .thread-item {
   padding: 20px;
   border: 1px solid #e5e7eb;
@@ -142,7 +142,7 @@ body {
   font-weight: bold;
 }
 
-{{/* Thread Detail */}}
+/* Thread Detail */
 
 .thread-detail-page {
   width: 100%;
@@ -271,7 +271,7 @@ body {
   color: #888;
 }
 
-{{/* Add COmment */}}
+/* Add COmment */
 
 .comment-form {
   display: flex;
@@ -315,7 +315,7 @@ body {
   cursor: not-allowed;
 }
 
-{{/* Add Thread */}}
+/* Add Thread */
 
 .add-thread-section {
   width: 100%;
@@ -386,7 +386,7 @@ body {
   background: #1d4ed8;
 }
 
-{{/* Navbar */}}
+/* Navbar */
 
 .navbar {
   width: 97.5%;
@@ -427,8 +427,6 @@ body {
   font: inherit;
   cursor: pointer;
 }
-
-{{/* Auth */}}
 
 /* Authentication pages */
 
