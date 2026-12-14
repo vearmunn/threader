@@ -57,6 +57,18 @@ describe('template spec', () => {
 
     cy.get('button').contains(/^Login$/).click();
 
+    // Check login API
+    cy.wait('@loginRequest').then(({ response }) => {
+      expect(response.statusCode).to.equal(200);
+    });
+
+    // Check navigation
+    cy.url().should('eq', 'http://localhost:5173/');
+
+    // Check homepage data requests
+    cy.wait('@threadsRequest');
+    cy.wait('@usersRequest');
+
     cy.get('.thread-list').should('be.visible');
     cy.get('button').contains('+ Add Thread').should('be.visible');
 
