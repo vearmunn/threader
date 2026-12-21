@@ -1,4 +1,4 @@
-// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+
 import storybook from 'eslint-plugin-storybook';
 import js from '@eslint/js';
 import globals from 'globals';
@@ -10,19 +10,38 @@ import cypress from 'eslint-plugin-cypress';
 
 export default defineConfig([
   globalIgnores(['dist']),
+
+  {
+    files: ['src/**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
+    },
+  },
+
   {
     files: ['cypress/**/*.{js,jsx}'],
     extends: [
       js.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
-      cypress.configs.recommended
+      cypress.configs.recommended,
     ],
     languageOptions: {
       globals: globals.browser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
+      parserOptions: {
+        ecmaFeatures: { jsx: true },
+      },
     },
   },
+
   daStyle,
-  ...storybook.configs['flat/recommended']
+  ...storybook.configs['flat/recommended'],
 ]);
