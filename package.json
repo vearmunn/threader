@@ -11,7 +11,9 @@
     "lint:fix": "eslint . --fix",
     "test": "vitest",
     "e2e": "cypress run",
-    "ci:test": "vitest --no-watch && start-server-and-test dev http-get://0.0.0.0:5173 e2e"
+    "ci:test": "vitest --no-watch && start-server-and-test dev http-get://0.0.0.0:5173 e2e",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@dimasmds/react-redux-loading-bar": "^5.0.10",
@@ -40,6 +42,16 @@
     "jsdom": "^31.2.0",
     "start-server-and-test": "^3.0.13",
     "vite": "^8.4.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "storybook": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-vitest": "^11.0.7",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "eslint-plugin-storybook": "^11.0.7",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "playwright": "latest"
   }
 }
