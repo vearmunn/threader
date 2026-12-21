@@ -51,11 +51,65 @@ describe('template spec', () => {
   });
 
   it('should display threads page when email and password are correct', () => {
-    cy.get('input[placeholder="Email"]').type('fir@gmail.com');
+    cy.intercept('POST', '**/login', {
+      statusCode: 200,
+      body: {
+        status: 'success',
+        message: 'Login success',
+        data: {
+          token: 'dummy-access-token',
+        },
+      },
+    }).as('loginRequest');
 
-    cy.get('input[placeholder="Password"]').type('123456');
+    cy.intercept('GET', '**/users/me', {
+      statusCode: 200,
+      body: {
+        status: 'success',
+        message: 'User retrieved successfully',
+        data: {
+          user: {
+            id: 'user-1',
+            name: 'Test User',
+            email: 'test@example.com',
+            avatar: 'https://example.com/avatar.png',
+          },
+        },
+      },
+    }).as('profileRequest');
+
+    cy.intercept('GET', '**/threads', {
+      statusCode: 200,
+      body: {
+        status: 'success',
+        message: 'Threads retrieved successfully',
+        data: {
+          threads: [],
+        },
+      },
+    }).as('threadsRequest');
+
+    cy.intercept('GET', '**/users', {
+      statusCode: 200,
+      body: {
+        status: 'success',
+        message: 'Users retrieved successfully',
+        data: {
+          users: [],
+        },
+      },
+    }).as('usersRequest');
+
+    cy.get('input[placeholder="Email"]').type('test@example.com');
+
+    cy.get('input[placeholder="Password"]').type('password123');
 
     cy.get('button').contains(/^Login$/).click();
+
+    cy.wait('@loginRequest');
+    cy.wait('@profileRequest');
+    cy.wait('@threadsRequest');
+    cy.wait('@usersRequest');
 
     cy.get('.thread-list').should('be.visible');
     cy.get('button').contains('+ Add Thread').should('be.visible');
